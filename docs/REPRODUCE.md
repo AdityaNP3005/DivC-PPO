@@ -1,6 +1,6 @@
 # Reproducing the Paper
 
-This guide covers reproducing Tables III–V, Figs. 3–5, and the Section IV-B/E numerical summaries
+This guide covers reproducing Tables III–V, Figs. 3, 4, and 6, and the Section IV-B/E numerical summaries
 from the paper using `tools/reproduce.py`, `tools/tables.py`, and `tools/figures.py`.
 
 ## 1. Environment setup
@@ -67,11 +67,13 @@ steps (128 parallel environments, 31 rollouts × 256 steps) and evaluates every 
 | Run preset | Seeds | Nominal eval (1,024 ep) | Perturbation evals (16 × ≥100 ep) |
 |---|---:|---:|---:|
 | `ppo` | 5 | 5 | 80 |
-| `per-axis-ratio` | 5 | 5 | — |
 | `shared-ratio` | 5 | 5 | — |
+| `per-axis-ratio` | 5 | 5 | — |
 | `divc-ppo` | 5 | 5 | 80 |
 | `scrambled` | 5 | 5 | — |
 | **Total** | **25 trainings** | **25 nominal** | **160 perturbed (185 evals total)** |
+
+The fourth mechanism control in Table IV (`three-head critic`) runs the `divc-ppo` preset with `SCALAR_CRITIC=0` across the same five seeds and nominal evaluation.
 
 Launch the full pipeline (finished trainings and completed evaluations are skipped automatically on
 restart):
@@ -103,13 +105,13 @@ python3 tools/figures.py results
 Outputs written to `results/`:
 - `tables.md`:
   - **Table III** — Nominal positioning performance (`PPO` vs `DivC-PPO`, mean ± SD over seeds).
-  - **Table IV** — Mechanism controls (`PPO`, `per-axis-ratio`, `shared-ratio`, `DivC-PPO`, `scrambled`).
+  - **Table IV** — Mechanism controls (`PPO`, `shared-ratio`, `per-axis-ratio`, `DivC-PPO`, `scrambled`, plus the `SCALAR_CRITIC=0` three-head critic control).
   - **Table V** — Robustness across all 16 perturbation levels (6 noise levels in px, 5 OOD radii in cm, 5 action scales in mm; mean ± SD over seeds).
   - **Section IV-B summary** — Pooled nominal median error, episodes > 1 mm, failed stays, X/Y bias, and X/Y spread.
   - **Section IV-E summary** — In-box action-change RMS (`dact_rms_hold`) on nominal, 0.96 px noise, and 30 mm action scale, plus DivC-PPO / PPO ratios.
 - `fig3_eval_error.pdf` — Nominal error CDF and final X–Y scatter.
 - `fig4_training.pdf` — Training 3-D error and episode return curves.
-- `fig5_robustness.pdf` — Stable success under bounding-box noise, OOD radius, and action-scale mismatch.
+- `fig5_robustness.pdf` — Stable success under bounding-box noise, OOD radius, and action-scale mismatch (Paper Fig. 6).
 
 ## 5. Demo video playback
 

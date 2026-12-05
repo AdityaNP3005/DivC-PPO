@@ -71,7 +71,7 @@ Full instructions, Docker setup, and smoke-test commands are in [docs/REPRODUCE.
 python3 tools/reproduce.py --dry-run    # list the 25 trainings and 185 evaluations
 python3 tools/reproduce.py              # run them; finished steps are skipped on restart
 python3 tools/tables.py results         # Tables III-V and Section IV-B/E summaries -> results/tables.md
-python3 tools/figures.py results        # Figs. 3-5 -> results/*.pdf
+python3 tools/figures.py results        # Figs. 3, 4, and 6 -> results/*.pdf
 ```
 
 `tools/reproduce.py` invokes each step via `$ISAACLAB_SH -p` (default: `isaaclab.sh` on `PATH`).
@@ -80,14 +80,15 @@ python3 tools/figures.py results        # Figs. 3-5 -> results/*.pdf
 | Preset | Paper | Setting |
 |---|---|---|
 | `method ppo` | Table III / IV | joint advantage and ratio, summed reward |
-| `method ppo --control per-axis-ratio` | Table IV | scalar advantage, per-axis probability ratios (`experiments/per_axis_ratio/train.py`) |
 | `method divc-ppo --control shared-ratio` | Table IV | per-axis rewards and advantages, one joint ratio |
+| `method ppo --control per-axis-ratio` | Table IV | scalar advantage, per-axis probability ratios (`experiments/per_axis_ratio/train.py`) |
 | `method divc-ppo` | Table III / IV | per-axis reward streams, advantages, and ratios |
 | `method divc-ppo --control scrambled` | Table IV | X stream receives Y reward, Y receives Z, Z receives X |
+| `method divc-ppo` with `SCALAR_CRITIC=0` | Table IV | three-head critic control (one value head per stream, +130 critic parameters) |
 | `condition nominal` | Table III, Fig. 3 | object within ±4 cm, 1,024 episodes |
-| `condition noise_<σ>` | Table V, Fig. 5a | Gaussian noise on the bounding-box center, σ × 640 px |
-| `condition ood_r<r>` | Table V, Fig. 5b | object at radius r (m) from the nominal point |
-| `condition scale_<s>` | Table V, Fig. 5c | action scale s (m) instead of 0.015 (20–40 mm) |
+| `condition noise_<σ>` | Table V, Fig. 6a | Gaussian noise on the bounding-box center, σ × 640 px |
+| `condition ood_r<r>` | Table V, Fig. 6b | object at radius r (m) from the nominal point |
+| `condition scale_<s>` | Table V, Fig. 6c | action scale s (m) instead of 0.015 (20–40 mm) |
 
 Optional supplementary flags on `config.experiment method` and `tools/reproduce.py` enable the
 privileged critic (`--asymmetric-critic`) and vision-based reward (`--reward-source vision`)
